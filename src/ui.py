@@ -2,20 +2,17 @@ import flet as ft
 import constants as c
 from database import Database
 
-
 class FeelingsAppUI:
     def __init__(self, page: ft.Page, db: Database):
         self.page = page
         self.db = db
         self.selected_ids: set[int] = set()
 
-        # Основной контейнер с отступами
         self.content_area = ft.Container(
             expand=True,
             padding=ft.Padding.symmetric(horizontal=c.PADDING_MAIN, vertical=12),
         )
 
-        # Нижняя панель навигации
         self.page.navigation_bar = ft.NavigationBar(
             bgcolor=c.CARD_COLOR,
             indicator_color=c.CHIP_BG_COLOR,
@@ -36,7 +33,6 @@ class FeelingsAppUI:
             ],
         )
 
-        # SafeArea защищает контент от камеры/челки сверху
         self.page.add(ft.SafeArea(content=self.content_area, expand=True))
         self.render_entry_tab()
 
@@ -80,8 +76,7 @@ class FeelingsAppUI:
             color=c.MUTED_TEXT_COLOR,
         )
 
-        # Полноширинная кнопка для удобного нажатия большим пальцем
-        save_btn = ft.ElevatedButton(
+        save_btn = ft.Button(
             content=ft.Text("Сохранить запись", size=16, weight=ft.FontWeight.W_600),
             bgcolor=c.PRIMARY_COLOR,
             color=c.CARD_COLOR,
@@ -95,7 +90,6 @@ class FeelingsAppUI:
         )
 
         def on_chip_select(e: ft.ControlEvent, emo_id: int):
-            """Обрабатывает выбор/снятие чипа и обновляет UI."""
             chip: ft.Chip = e.control
             if chip.selected:
                 self.selected_ids.add(emo_id)
@@ -113,7 +107,6 @@ class FeelingsAppUI:
             save_btn.disabled = count == 0
             self.page.update()
 
-        # Генерируем компактные чипы вместо длинного списка чекбоксов
         chips = []
         for emo_id, emo_name in self.db.get_all_emotions():
             chip = ft.Chip(
@@ -127,7 +120,6 @@ class FeelingsAppUI:
             )
             chips.append(chip)
 
-        # Прокручиваемая область с сеткой чипов
         scrollable_chips = ft.Column(
             scroll=ft.ScrollMode.AUTO,
             expand=True,
@@ -178,8 +170,8 @@ class FeelingsAppUI:
                     "Отмена",
                     on_click=lambda _: self.page.pop_dialog(),
                 ),
-                ft.ElevatedButton(
-                    "Сохранить",
+                ft.Button(
+                    content="Сохранить",
                     bgcolor=c.PRIMARY_COLOR,
                     color=c.CARD_COLOR,
                     on_click=confirm_save,
@@ -209,7 +201,6 @@ class FeelingsAppUI:
 
         cards = []
         for entry_date, emotions_str in records:
-            # Отображаем эмоции в истории в виде аккуратных тегов
             emotion_tags = [
                 ft.Container(
                     content=ft.Text(emo.strip(), size=13, color=c.TEXT_COLOR),
