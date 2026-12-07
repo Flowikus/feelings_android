@@ -223,7 +223,7 @@ class FeelingsAppUI:
                 ),
                 content=ft.Column(
                     spacing=10,
-                    cross_alignment=ft.CrossAxisAlignment.START,
+                    horizontal_alignment=ft.CrossAxisAlignment.START,
                     controls=[
                         ft.Text(
                             entry_date,
