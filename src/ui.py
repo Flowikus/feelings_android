@@ -12,7 +12,7 @@ class FeelingsAppUI:
         # Основной контейнер с отступами
         self.content_area = ft.Container(
             expand=True,
-            padding=ft.padding.symmetric(horizontal=c.PADDING_MAIN, vertical=12),
+            padding=ft.Padding.symmetric(horizontal=c.PADDING_MAIN, vertical=12),
         )
 
         # Нижняя панель навигации
@@ -121,7 +121,7 @@ class FeelingsAppUI:
                 bgcolor=c.CHIP_BG_COLOR,
                 selected_color=c.CHIP_SELECTED_COLOR,
                 show_checkmark=False,
-                padding=ft.padding.symmetric(horizontal=10, vertical=8),
+                padding=ft.Padding.symmetric(horizontal=10, vertical=8),
                 shape=ft.RoundedRectangleBorder(radius=20),
                 on_select=lambda e, eid=emo_id: on_chip_select(e, eid),
             )
@@ -153,7 +153,7 @@ class FeelingsAppUI:
                 ),
                 counter_text,
                 scrollable_chips,
-                ft.Container(content=save_btn, padding=ft.padding.only(top=4)),
+                ft.Container(content=save_btn, padding=ft.Padding.only(top=4)),
             ],
         )
         self.page.update()
@@ -214,7 +214,7 @@ class FeelingsAppUI:
                 ft.Container(
                     content=ft.Text(emo.strip(), size=13, color=c.TEXT_COLOR),
                     bgcolor=c.CHIP_BG_COLOR,
-                    padding=ft.padding.symmetric(horizontal=10, vertical=4),
+                    padding=ft.Padding.symmetric(horizontal=10, vertical=4),
                     border_radius=12,
                 )
                 for emo in emotions_str.split(",")
