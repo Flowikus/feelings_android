@@ -1,0 +1,18 @@
+[project]
+name = "feelings"
+version = "0.1.0"
+description = "Дневник эмоций и чувств"
+requires-python = ">=3.11"
+dependencies = [
+    "flet>=0.25.0",
+]
+
+[tool.flet]
+org = "com.Flowi" # Замените на свой уникальный идентификатор (например, com.yourname)
+product = "Чувства"
+company = "Flowik"
+copyright = "Copyright (C) 2026"
+
+[tool.flet.app]
+path = "C:\Users\admin\Desktop\feelings" # Указываем папку, где лежит main.py
+assets = "assets"
